@@ -1,0 +1,60 @@
+<h1>Planos</h1>
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <input placeholder="Nome" formControlName="name" />
+  <input placeholder="Descrição" formControlName="description" />
+  <input placeholder="Valor" formControlName="price" />
+  <select formControlName="billingCycle">
+    <option value="DAILY">Diário</option>
+    <option value="WEEKLY">Semanal</option>
+    <option value="MONTHLY">Mensal</option>
+    <option value="YEARLY">Anual</option>
+  </select>
+
+  <div>
+    <label><input type="radio" formControlName="planType" value="ACADEMIA" /> Plano da academia</label>
+    <label style="margin-left:10px;"><input type="radio" formControlName="planType" value="EXTERNO" /> Fora da academia</label>
+  </div>
+
+  <button type="submit">Salvar plano</button>
+</form>
+
+<section class="card">
+  <h3>Planos:</h3>
+  @if (error) { <p class="msg">{{ error }}</p> }
+
+  @if (plans().length === 0) {
+    <p>Nenhum plano cadastrado.</p>
+  } @else {
+    <table class="table-base">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Valor</th>
+          <th>Ciclo</th>
+          <th>Tipo</th>
+          <th>Ativo</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of plans(); track item.id) {
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>R$ {{ item.price }}</td>
+            <td>{{ billingCycleLabel[item.billingCycle] || item.billingCycle }}</td>
+            <td>{{ planTypeLabel[item.planType] || item.planType }}</td>
+            <td>
+              <span [class]="activeStatusClass(item.active)">{{ item.active ? 'ACTIVE' : 'INACTIVE' }}</span>
+              <input
+                style="margin-left: 10px; vertical-align: middle;"
+                type="checkbox"
+                [id]="'plan-active-' + item.id"
+                [checked]="item.active"
+                (change)="toggleActive(item, $any($event.target).checked)"
+              />
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

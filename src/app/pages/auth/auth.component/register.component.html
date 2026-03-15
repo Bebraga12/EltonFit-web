@@ -1,0 +1,13 @@
+<section class="auth-card">
+  <h1>Registro</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <input type="text" formControlName="name" placeholder="Nome" />
+    <input type="email" formControlName="email" placeholder="E-mail" />
+    <input type="text" formControlName="phone" placeholder="Telefone" />
+    <input type="password" formControlName="password" placeholder="Senha" />
+    <input type="date" formControlName="birthDate" />
+    <button type="submit">Cadastrar</button>
+  </form>
+  @if (message) { <p class="msg">{{ message }}</p> }
+  <p>Já tem conta? <a routerLink="/login">Entrar</a></p>
+</section>

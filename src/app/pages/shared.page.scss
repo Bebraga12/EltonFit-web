@@ -1,0 +1,46 @@
+h1 {
+  margin-bottom: 14px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+input, select, button, a {
+  font-size: 14px;
+}
+
+input, select, button {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+button {
+  border: 0;
+  background: #111827;
+  color: #fff;
+  cursor: pointer;
+}
+
+a.btn-link {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #111827;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a.btn-link:hover {
+  background: #1f2937;
+}
+
+ul { margin: 0; padding-left: 18px; }

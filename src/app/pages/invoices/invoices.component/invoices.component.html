@@ -1,0 +1,78 @@
+<h1>Faturas</h1>
+
+<section class="card">
+  <h3>Faturas em aberto</h3>
+  @if (openInvoices().length === 0) {
+    <p>Nenhuma fatura em aberto.</p>
+  } @else {
+    <table class="table-base">
+      <thead>
+        <tr>
+          <th>Fatura</th>
+          <th>Valor</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (inv of openInvoices(); track inv.id; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>R$ {{ inv.amount }}</td>
+            <td><span [class]="statusClass(inv.status)">{{ inv.status }}</span></td>
+            <td>
+              @if (isAdmin()) {
+                <button type="button" (click)="openDetails(inv)">Ver detalhes</button>
+              } @else {
+                <a class="btn-link" [routerLink]="['/payments', inv.id]">Pagar</a>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
+
+<section class="card">
+  <h3>Faturas pagas</h3>
+  @if (paidInvoices().length === 0) {
+    <p>Nenhuma fatura paga.</p>
+  } @else {
+    <table class="table-base">
+      <thead>
+        <tr>
+          <th>Fatura</th>
+          <th>Valor</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (inv of paidInvoices(); track inv.id; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>R$ {{ inv.amount }}</td>
+            <td><span [class]="statusClass(inv.status)">{{ inv.status }}</span></td>
+            <td>
+              @if (isAdmin()) {
+                <button type="button" (click)="openDetails(inv)">Ver detalhes</button>
+              } @else {
+                —
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
+
+<app-admin-invoice-modal
+  [open]="showDetailsModal()"
+  [invoice]="selectedInvoice()"
+  [membership]="selectedMembership()"
+  [member]="selectedMember()"
+  [payment]="selectedPayment()"
+  (closed)="closeDetails()"
+/>

@@ -1,0 +1,40 @@
+<div class="app-shell">
+  @if (menuOpen) {
+    <div class="sidebar-backdrop" (click)="closeMenu()"></div>
+  }
+
+  <aside class="sidebar" [class.open]="menuOpen">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="logo"><img src="logo.png" alt="EltonFit" /></div>
+        <div>
+          <h2>EltonFit</h2>
+          <small>Gym Management</small>
+        </div>
+      </div>
+      <button type="button" class="close-menu" (click)="closeMenu()">✕</button>
+    </div>
+
+    <nav *ngIf="isAdmin(); else memberMenu">
+      <a routerLink="/dashboard" (click)="closeMenu()">Dashboard</a>
+      <a routerLink="/plans" (click)="closeMenu()">Planos</a>
+      <a routerLink="/memberships" (click)="closeMenu()">Matrículas</a>
+      <a routerLink="/invoices" (click)="closeMenu()">Faturas</a>
+    </nav>
+
+    <ng-template #memberMenu>
+      <nav>
+        <a routerLink="/member-area" (click)="closeMenu()">Minha área</a>
+        <a routerLink="/invoices" (click)="closeMenu()">Minhas faturas</a>
+        <a routerLink="/member-plans" (click)="closeMenu()">Plano</a>
+      </nav>
+    </ng-template>
+
+    <button (click)="logout()">Sair</button>
+  </aside>
+
+  <main class="content">
+    <button type="button" class="open-menu" (click)="openMenu()">☰ Menu</button>
+    <router-outlet />
+  </main>
+</div>

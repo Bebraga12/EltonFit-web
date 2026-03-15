@@ -1,0 +1,26 @@
+<h1>Área do Aluno</h1>
+<p class="subtitle">Acompanhe seu plano, pagamentos e novidades da academia.</p>
+
+<section class="grid">
+  <article class="card">
+    <h3>Meu plano</h3>
+    @if (currentPlan()) {
+      <p><strong>{{ currentPlan()?.planName }}</strong></p>
+      <p>Início: {{ currentPlan()?.startDate }}</p>
+      <p>Status: {{ currentPlan()?.status }}</p>
+    } @else {
+      <p>Nenhum plano encontrado.</p>
+    }
+  </article>
+
+  <article class="card">
+    <h3>Pagamentos</h3>
+    <p>Em aberto: {{ openCount() }}</p>
+    <p>Pagas: {{ paidCount() }}</p>
+  </article>
+
+  <article class="card">
+    <h3>Novidades da academia</h3>
+    <p>Fique por dentro dos eventos, aulas e comunicados.</p>
+  </article>
+</section>

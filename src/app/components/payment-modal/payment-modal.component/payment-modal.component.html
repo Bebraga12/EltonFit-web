@@ -1,0 +1,54 @@
+@if (open) {
+  <div class="backdrop" (click)="close()"></div>
+  <section class="modal">
+    <header>
+      <h3>Pagamento do plano {{ planName }}</h3>
+      <button type="button" (click)="close()">×</button>
+    </header>
+
+    <p class="amount">Valor: <strong>R$ {{ amount }}</strong></p>
+
+    <div class="tabs">
+      <button type="button" [class.active]="activeTab() === 'CARD'" (click)="setTab('CARD')">Cartão</button>
+      <button type="button" [class.active]="activeTab() === 'PIX'" (click)="setTab('PIX')">PIX</button>
+    </div>
+
+    @if (activeTab() === 'CARD') {
+      <form [formGroup]="cardForm" class="content">
+        <input placeholder="Nome no cartão" formControlName="holder" />
+        <input
+          placeholder="Número do cartão (0000 0000 0000 0000)"
+          formControlName="number"
+          (input)="onCardNumberInput($event)"
+        />
+        <div class="row">
+          <input placeholder="Validade (MM/AA)" formControlName="expiry" (input)="onExpiryInput($event)" />
+          <input placeholder="CVV" formControlName="cvv" (input)="onCvvInput($event)" />
+        </div>
+        <button type="button" (click)="confirmCard()">Confirmar dados do cartão</button>
+      </form>
+    }
+
+    @if (activeTab() === 'PIX') {
+      <div class="content">
+        <button type="button" (click)="generatePix()">Gerar PIX</button>
+
+        @if (pixCode()) {
+          <img [src]="qrUrl()" alt="QR Code PIX" class="qr" />
+          <code>{{ pixCode() }}</code>
+          <button type="button" (click)="copyPixAndConfirm()">Copiar PIX</button>
+        }
+      </div>
+    }
+
+    @if (cardError()) {
+      <p class="err">{{ cardError() }}</p>
+    }
+
+    @if (pixError()) {
+      <p class="err">{{ pixError() }}</p>
+    }
+
+
+  </section>
+}

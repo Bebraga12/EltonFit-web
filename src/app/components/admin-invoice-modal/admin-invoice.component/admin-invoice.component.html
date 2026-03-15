@@ -1,0 +1,31 @@
+@if (open && invoice) {
+  <div class="backdrop" (click)="close()"></div>
+  <section class="modal">
+    <header>
+      <h3>Detalhes da fatura</h3>
+      <button type="button" (click)="close()">×</button>
+    </header>
+
+    <div class="grid">
+      <p><strong>Aluno:</strong> {{ member?.name || '—' }}</p>
+      <p><strong>Email:</strong> {{ member?.email || '—' }}</p>
+      <p><strong>Matrícula:</strong> {{ member?.name || '—' }}</p>
+      <p><strong>Plano:</strong> {{ membership?.planName || membership?.planId || '—' }}</p>
+      <p><strong>Valor da fatura:</strong> R$ {{ invoice.amount }}</p>
+      <p><strong>Vencimento:</strong> {{ invoice.dueDate }}</p>
+      <p><strong>Status da fatura:</strong> <span [class]="statusClass(invoice.status)">{{ invoice.status }}</span></p>
+    </div>
+
+    <h4>Pagamento</h4>
+    @if (payment) {
+      <div class="grid">
+        <p><strong>Status:</strong> Pago</p>
+        <p><strong>Forma:</strong> {{ payment.method }}</p>
+        <p><strong>Valor pago:</strong> R$ {{ payment.amount }}</p>
+        <p><strong>Data:</strong> {{ payment.paymentDate }}</p>
+      </div>
+    } @else {
+      <p>Sem pagamento registrado (em aberto).</p>
+    }
+  </section>
+}

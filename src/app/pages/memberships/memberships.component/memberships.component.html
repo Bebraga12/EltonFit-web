@@ -1,0 +1,78 @@
+<h1>Matrículas</h1>
+
+<form class="card" [formGroup]="quickMemberForm" (ngSubmit)="createQuickMember()">
+  <h3>Cadastrar usuário</h3>
+  <input placeholder="Nome" formControlName="name" />
+  <input placeholder="E-mail" formControlName="email" />
+  <input placeholder="Telefone" formControlName="phone" />
+  <label for="quickBirthDate">Data de nascimento</label>
+  <input id="quickBirthDate" type="date" formControlName="birthDate" />
+  <button type="submit">Cadastrar usuário</button>
+</form>
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <label for="memberId">Membro</label>
+  <select id="memberId" formControlName="memberId">
+    <option value="" disabled>Selecione membro</option>
+    @for (m of members(); track m.id) { <option [value]="m.id">{{ m.name }}</option> }
+  </select>
+
+  <label for="planId">Plano</label>
+  <select id="planId" formControlName="planId">
+    <option value="" disabled>Selecione plano</option>
+    @for (p of plans(); track p.id) { <option [value]="p.id">{{ p.name }}</option> }
+  </select>
+  @if (selectedPlanTypeLabel()) {
+    <small>Tipo do plano selecionado: <strong>{{ selectedPlanTypeLabel() }}</strong></small>
+  }
+
+  <label for="startDate">Data de início da matrícula</label>
+  <input id="startDate" type="date" formControlName="startDate" />
+
+  <label>
+    <input type="checkbox" formControlName="hasEndDate" (change)="onToggleEndDate($any($event.target).checked)" />
+    Matrícula terá fim
+  </label>
+
+  @if (form.value.hasEndDate) {
+    <label for="endDate">Data de fim da matrícula</label>
+    <input id="endDate" type="date" formControlName="endDate" />
+  }
+
+  @if (error) { <p class="msg">{{ error }}</p> }
+
+  <button type="submit">Criar matrícula</button>
+</form>
+
+<section class="card">
+  @if (memberships().length === 0) {
+    <p>Nenhuma matrícula cadastrada.</p>
+  } @else {
+    <table class="table-base">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Membro</th>
+          <th>Plano</th>
+          <th>Tipo</th>
+          <th>Início</th>
+          <th>Fim</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of memberships(); track item.id; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ memberName(item.memberId) }}</td>
+            <td>{{ planName(item.planId) }}</td>
+            <td>{{ planType(item.planId) }}</td>
+            <td>{{ item.startDate }}</td>
+            <td>{{ item.endDate || '-' }}</td>
+            <td><span [class]="statusClass(item.status)">{{ item.status }}</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

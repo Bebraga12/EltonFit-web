@@ -1,0 +1,98 @@
+/* Base global */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --ok-bg: #dcfce7;
+  --ok-text: #166534;
+  --warn-bg: #fef3c7;
+  --warn-text: #92400e;
+  --err-bg: #fee2e2;
+  --err-text: #991b1b;
+  --info-bg: #dbeafe;
+  --info-text: #1e3a8a;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+/* Card base */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Table base */
+.table-base {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table-base thead th {
+  text-align: left;
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-base tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.table-base thead th,
+.table-base tbody td {
+  text-align: left;
+}
+
+.table-base thead th:last-child,
+.table-base tbody td:last-child {
+  text-align: center;
+}
+
+.table-base tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.table-base tbody tr:hover {
+  background: #eef2ff;
+}
+
+/* Status base */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.status--ok { background: var(--ok-bg); color: var(--ok-text); }
+.status--warn { background: var(--warn-bg); color: var(--warn-text); }
+.status--error { background: var(--err-bg); color: var(--err-text); }
+.status--info { background: var(--info-bg); color: var(--info-text); }

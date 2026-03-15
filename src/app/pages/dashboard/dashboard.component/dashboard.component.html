@@ -1,0 +1,38 @@
+<h1>Painel EltonFit</h1>
+<p class="subtitle">Visão geral da academia</p>
+
+@if (summary()) {
+  <section class="grid">
+    <article class="kpi">
+      <h3>Alunos ativos</h3>
+      <strong>{{ summary()?.activeMembers }}</strong>
+      <small>Membros com status ativo</small>
+    </article>
+    <article class="kpi">
+      <h3>Mensalidades pagas</h3>
+      <strong>R$ {{ summary()?.paidRevenue }}</strong>
+      <small>{{ summary()?.adimplencia }}% de adimplência</small>
+    </article>
+    <article class="kpi">
+      <h3>Matrículas ativas</h3>
+      <strong>{{ summary()?.activeMemberships }}</strong>
+      <small>Assinaturas em andamento</small>
+    </article>
+    <article class="kpi">
+      <h3>Faturas pendentes</h3>
+      <strong>{{ summary()?.pendingInvoices }}</strong>
+      <small>Total de faturas em aberto</small>
+    </article>
+  </section>
+
+  <section class="card">
+    <h3>Resumo financeiro</h3>
+    <ul>
+      <li>Total de faturas: {{ summary()?.totalInvoices }}</li>
+      <li>Receita paga acumulada: R$ {{ summary()?.paidRevenue }}</li>
+      <li>Taxa de adimplência: {{ summary()?.adimplencia }}%</li>
+    </ul>
+  </section>
+} @else {
+  <p>Carregando dados do dashboard...</p>
+}

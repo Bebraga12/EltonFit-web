@@ -1,0 +1,26 @@
+@if (toast()) {
+  <p class="ok">{{ toast() }}</p>
+}
+
+<h1>Pagamento da fatura</h1>
+<p class="hint">Escolha a forma de pagamento.</p>
+
+<form class="card" [formGroup]="form">
+  <p><strong>Valor da fatura:</strong> R$ {{ form.value.amount }}</p>
+
+  <section class="pix-box">
+    <h3>PIX Copia e Cola</h3>
+    <code>{{ pixCode }}</code>
+    <img [src]="qrUrl()" alt="QR Code PIX" class="qr-img" />
+  </section>
+
+  <button type="button" (click)="markAsPaid()">Copiar PIX e confirmar pagamento</button>
+</form>
+
+@if (paid()) {
+  <p class="ok">Pagamento confirmado com sucesso! Redirecionando...</p>
+}
+
+@if (error()) {
+  <p class="err">{{ error() }}</p>
+}

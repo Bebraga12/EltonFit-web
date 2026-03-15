@@ -1,0 +1,28 @@
+<section class="auth-wrap">
+  <section class="auth-card">
+    <div class="auth-brand">
+      <img src="logo.png" alt="EltonFit" />
+      <div>
+        <h1>EltonFit</h1>
+        <small>Acesse sua conta</small>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <input type="email" formControlName="email" placeholder="E-mail" />
+
+      <div class="password-field">
+        <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Senha" />
+        <button type="button" class="toggle-password" (click)="showPassword = !showPassword">
+          {{ showPassword ? 'Ocultar' : 'Mostrar' }}
+        </button>
+      </div>
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    @if (error) { <p class="msg">{{ error }}</p> }
+
+    <p>Não tem conta? <a routerLink="/register">Cadastrar</a></p>
+  </section>
+</section>

@@ -1,0 +1,42 @@
+@if (toast()) {
+  <div class="toast">{{ toast() }}</div>
+}
+
+<h1>Plano</h1>
+<p class="subtitle">Veja os planos disponíveis da academia.</p>
+
+@if (hasActiveMembership()) {
+  <button type="button" class="cancel-btn" (click)="cancelMembership()">Cancelar assinatura</button>
+}
+
+@if (error()) { <p class="err">{{ error() }}</p> }
+
+@if (plans().length === 0) {
+  <p>Nenhum plano disponível.</p>
+}
+
+<section class="grid">
+  @for (plan of plans(); track plan.id) {
+    <article class="card">
+      <h3>{{ plan.name }}</h3>
+      <p>{{ plan.description || 'Sem descrição' }}</p>
+      <strong>R$ {{ plan.price }}</strong>
+      <small>{{ cycleLabel[plan.billingCycle] || plan.billingCycle }}</small>
+
+      @if (isCurrentPlan(plan.id)) {
+        <button type="button" class="current" disabled>Plano atual</button>
+      } @else {
+        <button type="button" (click)="openPayment(plan)">Escolher plano</button>
+      }
+    </article>
+  }
+</section>
+
+<app-payment-modal
+  [open]="showPaymentModal()"
+  [planName]="selectedPlan()?.name || ''"
+  [amount]="selectedPlan()?.price || 0"
+  (closed)="closePaymentModal()"
+  (pixGenerated)="handlePixGenerated()"
+  (paid)="handlePaid($event)"
+/>

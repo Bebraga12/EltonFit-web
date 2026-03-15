@@ -1,0 +1,61 @@
+.subtitle { color: #64748b; margin-bottom: 16px; }
+.cancel-btn {
+  background: #b91c1c;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #166534;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  z-index: 80;
+  box-shadow: 0 10px 20px rgba(0,0,0,.18);
+  animation: slideDown .2s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.ok { color: #166534; margin: 8px 0; }
+.err { color: #b91c1c; margin: 8px 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+}
+.card h3 { margin: 0; }
+.card p { margin: 0; color: #475569; }
+.card strong { font-size: 18px; }
+.card small { color: #64748b; }
+.card button {
+  margin-top: 8px;
+  background: #0f172a;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.card button.current {
+  background: #16a34a;
+  cursor: default;
+}

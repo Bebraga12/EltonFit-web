@@ -1,0 +1,14 @@
+.subtitle { color: #64748b; margin-bottom: 16px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+}
+.card h3 { margin: 0 0 6px; }
+.card p { margin: 0 0 6px; color: #475569; }
